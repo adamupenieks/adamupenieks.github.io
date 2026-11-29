@@ -309,5 +309,20 @@ t_stat    = np.mean(slopes) / (np.std(slopes, ddof=1) / np.sqrt(len(slopes)))`;
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawSML(); drawTS(); });
 })();
 </script>
+<!-- Track interactions with the explorer in Google Analytics -->
+<script>
+(function(){
+  function send(name, params){ if (typeof gtag === "function") gtag("event", name, params || {}); }
+  var cut = document.getElementById("cut");
+  if (cut) cut.addEventListener("change", function(e){ send("explore_slider", {setting: "cutoff=" + e.target.value}); });
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    if (b.id === "dlState") { send("explore_download", {setting: "state_variable"}); return; }
+    var w = b.getAttribute("data-w");
+    if (w) { var g = b.parentElement && b.parentElement.id ? b.parentElement.id : "toggle"; send("explore_toggle", {setting: g + "=" + w}); }
+  });
+})();
+</script>
 </body>
 </html>
